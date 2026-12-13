@@ -1,7 +1,7 @@
 import sys, os, subprocess, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 from pmlz import decompress, compress
-from font_en import cell, G, logo_cells
+from font_en import cell, G, dash_cells
 import shutil
 ASAR = os.environ.get('ASAR') or shutil.which('asar') or 'asar'          # Asar 1.91 (github.com/RPGHacker/asar)
 SRC = os.environ.get('PM_ROM') or os.path.join(HERE, '..', 'rom', 'Popful Mail (Japan).sfc')
@@ -15,8 +15,8 @@ def char_code(ch):
     if ch == '・': return 0x80
     if ch == '―': return 0x81
     if ch == '♪': return 0x82
-    if ch == '◐': return 0x83          # Blacky's brand mark, left half
-    if ch == '◑': return 0x84          # right half
+    if ch == '◖': return 0x85          # joined long dash ('--'), left half
+    if ch == '◗': return 0x86          # right half (insert.enc_text swaps in 84, the longer one, before a narrow letter)
     if ch in '—–': return ord('-')
     if ch in '‘’': return ord("'")
     if ch in '“”': return ord('"')
@@ -47,7 +47,7 @@ def build_font(rom):
         try: put(char_code(ch), ch)
         except KeyError: pass
     for d in range(10): put(0x10 + d, str(d))     # digits used by the number printer
-    for code, c in zip((0x83, 0x84), logo_cells()):
+    for code, c in list(zip((0x85, 0x86), dash_cells())) + [(0x84, dash_cells(15)[1])]:
         o = ((code & 0xF8) << 6) | ((code & 7) << 5)
         font[o:o+16] = tile_bytes(c[0:8]); font[o+0x100:o+0x110] = tile_bytes(c[8:16])
         font[o+16:o+32] = bytes(16); font[o+0x110:o+0x120] = bytes(16)
@@ -189,6 +189,7 @@ def insert_all(out_path, syms):
         bank, addr, line = fn(rom, R, I, bank, addr, R.wrapped); report.append(line)
         for k, v in I.LAST_MSGS.items(): MSGADDR[k] = (bank << 16) | v
     report.append(SP.do_157(rom))
+    report.append(SP.do_items2f(rom))
     report.append(SP.do_names(rom))
     report.append(SP.do_namebox(rom))
     report.append(SP.do_weaponlabel(rom))

@@ -93,7 +93,7 @@ SCENES = [
     (111, 114, 'Jungle - signs and locked doors'),
     (115, 136, 'Jungle - Namo\'s trap; meeting Namo'),
     (137, 164, 'Jungle - Mail frees Tatto; he joins her'),
-    (165, 201, 'Ancient Caves - Samina Village (beasties), Ryuke and the Sorceress, the broken ladder'),
+    (165, 201, 'Ancient Caves - Samina Village (beasties), Ryuk and the Sorceress, the broken ladder'),
     (202, 297, 'Ancient Caves - beastie villagers, Blacky\'s bombs, the locked door and the pickaxe'),
     (298, 373, 'Ancient Caves - beasties under Goruades; Gaw; the Thunder Dragon'),
     (374, 517, 'Ancient Caves - the Waterway Man, Ruti and the medicine errand'),
@@ -101,7 +101,7 @@ SCENES = [
     (556, 587, 'Ancient Caves - Maril freed from the jail; Material\'s voice'),
     (588, 605, 'Ancient Caves - Mail in a cage; Blacky'),
     (606, 652, 'Ancient Caves - Maril and Tatto; Material appears and leaves'),
-    (653, 789, 'Port Miine - tavern (Basso), townsfolk, Maice, the elf merchant, the Dwarf Medicine Man and his contest'),
+    (653, 789, 'Port Meene - tavern (Basso), townsfolk, Maice, the elf merchant, the Dwarf Peddler and his contest'),
     (790, 844, 'Gades Ruins - Blacky with Maril; cultists take Maril'),
     (845, 945, 'Gades Ruins - the rockslide, Namo, Blacky\'s bomb, the dwarf guards'),
     (946, 965, 'Gades Ruins - Udo and Maril'),
@@ -112,12 +112,12 @@ SCENES = [
     (1299, 1454, 'Hagel Island - Maril; the avalanche; Desarodios takes Maril; Namo is Soldios'),
     (1455, 1571, 'Hagel Island - Nuts Cracker; Rap possessed; Dokken'),
     (1572, 1591, 'Hagel Island - after Dokken; Namo'),
-    (1592, 1679, 'Hagel Island - penguin village; Rap tells of Geistreis'),
+    (1592, 1679, 'Hagel Island - penguin village; Rap tells of Geistwraith'),
     (1680, 1793, 'Hagel Island - the Ice Tower, Rip, Dokken'),
     (1794, 1954, 'Hagel Island - Rip and Rap\'s home, Palm, the fight for Rip and Rap'),
     (1955, 1985, 'Shop (polite shopkeeper)'),
     (1986, 2009, 'Shop (beastie shopkeeper)'),
-    (2017, 2042, 'Castle Alcazar - Ryuke and Sisty'),
+    (2017, 2042, 'Castle Alcazar - Ryuk and Sisty'),
     (2043, 2052, 'Castle Alcazar - after the fights; Nuts Cracker'),
     (2053, 2084, 'Castle Alcazar - Maril shields Tatto from Desarodios'),
     (2085, 2147, 'Castle Alcazar - the Waterway Man and Ruti; the legend of the gods'),
@@ -125,7 +125,7 @@ SCENES = [
     (2242, 2264, 'Castle Alcazar - Gaw runs off alone'),
     (2265, 2277, 'Castle Alcazar - Tatto hears Maril\'s voice'),
     (2278, 2303, 'Castle Alcazar - Blacky\'s present'),
-    (2304, 2367, 'Castle Alcazar - Material, the holy sword and Geistreis (final battle)'),
+    (2304, 2367, 'Castle Alcazar - Material, the holy sword and Geistwraith (final battle)'),
     (2374, 2395, 'Character introductions (title screen demo)'),
     (2396, 2425, 'Ending - epilogue'),
 ]
@@ -139,7 +139,7 @@ def scene(mid):
 
 X_SCENE = {'05#0': 'Jungle - opening', '05#1': 'Jungle elf village / Material', '05#3': 'Jungle - Tatto joins',
            '05#5': 'Ancient Caves', '05#6': 'Ancient Caves', '05#7': 'Ancient Caves - the Waterway Man',
-           '05#8': 'Ancient Caves', '13#0': 'Port Miine', '13#2': 'Gades Ruins', '13#4': 'Gades Ruins',
+           '05#8': 'Ancient Caves', '13#0': 'Port Meene', '13#2': 'Gades Ruins', '13#4': 'Gades Ruins',
            '13#7': 'Gades Ruins - dwarf village', '15#1': 'Hagel Island', '15#5': 'Hagel Island - Ice Tower',
            '15#6': 'Hagel Island', '17#7': 'Castle Alcazar', '17#8': 'Castle Alcazar', '17#12': 'Castle Alcazar'}
 
@@ -166,7 +166,7 @@ CHANGES = {
     'M1697': 'Girl\'s line written separately for each hero ("I\'m fine!" / "Big Brother Soldi" / "Mr. Beastie")',
     'M1699': 'Girl\'s line written separately for each hero ("I\'m fine!" / "Big Brother Soldi" / "Mr. Beastie")',
     'X0031': 'Loose-wall text reworded: "This part of the wall / looks weak..."',
-    'M0112': 'Shop sign reworded: "Closed for Now / ~Off to Port Miine!~"',
+    'M0112': 'Shop sign reworded: "Closed for Now / ~Off to Port Meene!~"',
     'X0017': 'Reworded: "This rock seems loose."',
     'X0002': 'Siana: the one who ran off is Namo ("...he ran off from the village all by himself.")',
     'M0042': 'Siana: "Namo\'s sense of justice is second to none."',
@@ -265,7 +265,7 @@ add('STATUS-5', 'モンスターカード', 'MON CARD', 'Status screen: Monster 
 add('STATUS-6', '（個数のあとの「コ」）', '(removed)', 'Status screen: counter after an item count ("ORANGE 1")')
 add('HUD-1', '敵', 'FOE', 'Top-of-screen display: enemy health bar label')
 add('EQUIP-1', 'そうびしますか？', 'Equip it?', 'After receiving a weapon or armour')
-add('CONTEST-1', 'おやじ', 'DWARF', 'Dwarf Medicine Man\'s contest display (MAIL / DWARF)')
+add('CONTEST-1', 'おやじ', 'DWARF', 'Dwarf Peddler\'s contest display (MAIL / DWARF)')
 o157 = DEC((0x15, 7))
 def dakuten(s):
     s = s.replace('_', ' ').replace('<F8>', 'ピ').replace('<E5>', 'グ').replace('<FB>', 'ボ')

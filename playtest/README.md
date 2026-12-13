@@ -125,3 +125,18 @@ Lessons that carry over:
   Run the static scan on the original ROM at the start of a project, before any script is made.
 - Text engines that build a whole box at once move the text pointer past the box immediately: read
   the pointer while the box waits for a button to know which message the next box comes from.
+
+## Real in-game screens (scenes.py, gallery.py)
+
+`tools/preview/shoot.py` borrows a Port Meene street talk to show a text: handy for line breaks, but a mock-up.
+`scenes.py` shows the text in its own place with the game's own code:
+
+- `tour`: warps to an area with real story progress, walks into every trigger and up to every person, films every box.
+- `search`: the same, trying each story switch the scene asks about both ways (finds the rarer versions).
+- `call`: goes to the spot a talk belongs to and lets the game's message starter run it. Reaches everything, also scenes
+  after bosses. The people standing around can differ from that moment of the story; text, box and place are real.
+- `saves`: ready-made battery saves (`.srm`), four places per file, mostly in front of a shop, for any emulator.
+- `srm`: the same from any kept state (`states/<ID>.z` = the moment before a talk).
+
+`python playtest/gallery.py RUNDIR` makes one searchable page of all pictures and lists what has no real screen yet.
+Everything goes to `build/` (not tracked): the pictures contain unreleased text, do not publish them.

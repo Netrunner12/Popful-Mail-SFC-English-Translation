@@ -68,7 +68,9 @@ def en_tokens(s):
             elif part == '‹': out.append(('aligned', ('cmd', 0x02)))
             elif part.startswith('【+'): out.append(('free', PORTRAIT[part[2:-1]], b''))   # speaker name added in English only
             elif part.startswith('【'): out.append(('aligned', ('cmd', PORTRAIT[part[1:-1]])))
-            elif part.startswith('{['): out.append(('aligned', ('call',)))
+            elif part.startswith('{['): out.append(('aligned', ('call',), part[2:-2]))
+            elif part.startswith('〔+'):           # speaker name added in English only (inline label 20 12 name 20)
+                out.append(('free', 0x12, bytes(char_code(c) for c in part[2:-1]) + b'\x20'))
             elif part.startswith('〔'): out.append(('aligned', ('label', part[1:-1])))
             else:
                 c = int(part[1:3], 16); out.append(('aligned', ('cmd', c)))
@@ -76,10 +78,15 @@ def en_tokens(s):
             out.append(('text', part))
     return out
 
+# Letters that start 1-2 px into their cell; before one of these the joined dash uses the longer right half (84),
+# so the gap after the dash matches the gap before it.
+DASH_NARROW = set("Iil1,'\"-;()>!.:・")
 def enc_text(s, jp_runs):
     out = bytearray(); i = 0
     while i < len(s):
         ch = s[i]
+        if ch == '◗' and s[i+1:i+2] and s[i+1] in DASH_NARROW:
+            out.append(0x84); i += 1; continue
         try:
             out.append(char_code(ch)); i += 1; continue
         except KeyError:
@@ -283,6 +290,27 @@ def build_text_block(o, key, msgs, en, base_addr, base=0xC000, table=None, n_ent
     LAST_MAP, LAST_BASE, LAST_MSGS = B.map, B.base, B.msgstart
     return bytes(B.buf), B.warn
 
+def speaker_defs(o):
+    """English name -> stream offset of each speaker-name definition (20 12 <name> 20 20 17)"""
+    out = {}; i = o.find(b'\x20\x12')
+    while i >= 0:
+        e = o.find(b'\x20', i + 2)
+        if e > 0 and o[e+1:e+3] == b'\x20\x17':
+            new, miss = translate_label(bytes(o[i:e+1]))
+            if not miss: out.setdefault(bytes(new[2:-1]).decode('latin-1').replace('\x00', ' '), i)
+        i = o.find(b'\x20\x12', i + 2)
+    return out
+
+def retarget_call(o, raw, name):
+    """20 0E call whose English names a different speaker defined in the same stream -> point at that one"""
+    defs = speaker_defs(o)
+    q = (raw[2] | raw[3] << 8) - BASE
+    cur = [k for k, v in defs.items() if v == q]
+    if name in defs and name not in cur:
+        v = defs[name] + BASE
+        return raw[:2] + bytes([v & 0xFF, v >> 8]) + raw[4:]
+    return raw
+
 def center(n):
     slots = (n + 1) // 2
     return max(0, (15 - slots) // 2)
@@ -380,10 +408,19 @@ def emit_message(B, o, a, b, e, mid, pre=None):
             jtok = jp_al[ai]; ai += 1
             if jtok['sub'][0] == 'label':
                 B.mark(jtok['pos']); new, miss = translate_label(jtok['raw'])
+                if len(t[1]) > 1 and t[1][1].startswith('='):     # 〔=Name〕: this message's own label (names.tsv is shared)
+                    new, miss = b'\x20\x12' + bytes(char_code(c) for c in t[1][1][1:]) + b'\x20', None
                 if miss: B.warn.append('%s untranslated label %r' % (mid, miss))
                 B.buf += new
             else:
-                B.emit_cmd_raw(jtok['raw'], jtok['pos'])
+                raw = jtok['raw']
+                if len(t) > 2 and jtok['sub'] == ('call',) and t[2].startswith('='):
+                    # {[=Name]}: print this name here instead of calling the scene's shared definition
+                    B.mark(jtok['pos']); B.buf += b'\x20\x12' + bytes(char_code(c) for c in t[2][1:]) + b'\x20'
+                    B.mark(jtok['end']); continue
+                if len(t) > 2 and jtok['sub'] == ('call',):        # {[Name]} names another speaker of this scene: call that one
+                    raw = retarget_call(o, raw, t[2])
+                B.emit_cmd_raw(raw, jtok['pos'])
                 sp = 0
                 if jtok['sub'] == ('cmd', 0x18) and len(jtok['raw']) == 3:
                     B.buf[-1], sp = centre_at(k + 1)

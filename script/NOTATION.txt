@@ -21,6 +21,9 @@ Notation (same in the Japanese and English text)
   ⏎  20 0B  new line          ▼  20 0C  next box          ■  20 FF  end of message
   【Mail】【Tatto】【Gaw】【NARR】 = 20 08 / 20 09 / 20 0A / 20 04 (portrait / narration)
   〔Name〕   inline name label: 20 12 <name> 20
+  〔=Name〕  same label, but this name instead of names.tsv's (per-message tag)
+  〔+Name〕  name label added in English only (no JP token)
+  {[=Name]} print Name inline instead of calling the scene's shared speaker definition
   {[Name]}  20 0E <ptr>: call to the speaker-name string defined at the top of the stream
             (the definition itself must be translated too — see glossary below)
   ⏸ ⏸1 ⏸2   20 13 00/01/02 (pause)
@@ -64,3 +67,4 @@ Name glossary (speaker labels and terms)
 
 Table fixes since the first .tbl: 3A=聞, 213E=顔, 2130=像, E9=遺, 2123=愛, 2120=賞,
 213A=雲, 2145=交, 215D=史, 218A=更, 21DB=港, 21DF=安, 3C=羊(unverified).
+◖◗  joined long dash (two cells, one unbroken bar): the translator's "--". Font codes 85/86; the bar is 13 px (3 px gap each side). Before a narrow letter (! l i I 1 . , ' ; : etc.) the builder uses 84 instead of 86, a right half 1 px longer, so the gap after matches. 84 was the right half of Blacky's old mark ◐◑, which is no longer used.

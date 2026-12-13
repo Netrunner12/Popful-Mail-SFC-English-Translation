@@ -58,7 +58,7 @@ def place(rom, bank, addr, blk):
     return bank, addr
 
 # ------------------------------------------------------------------ 1A#0: title intro + area names
-AREAS = ['Port Miine', 'Jungle', 'Ancient Caves', 'Gades Ruins', 'Hagel Island', 'Castle Alcazar']
+AREAS = ['Port Meene', 'Elven Jungle', 'Ancient Caves', 'Gades Ruins', 'Hagel Island', 'Castle Alcazar']
 
 def do_1A0(rom, R, I, bank, addr, en):
     key = (0x1A, 0); s = STREAMS[key]
@@ -84,6 +84,8 @@ def do_1A0(rom, R, I, bank, addr, en):
     o[p:REG[1]] = bytes(REG[1] - p)
     for k, v in enumerate(ents): o[0x127F + 2*k:0x127F + 2*k + 2] = v.to_bytes(2, 'little')
     o[0x1245:0x1276] = bytes(0x1276 - 0x1245)        # old JP names (unused now)
+    assert o[0x1276:0x127F] == enc('???????') + b'\x20\xff'
+    o[0x1276:0x127D] = enc('-------')                  # v2.0: empty slot shows dashes (same as the in-game load list)
     # continue list: keep the leading zero of the minutes ("1:00", not "1: 0")
     import build as _B
     j = o.find(bytes.fromhex('ad06078f29327e')); assert j > 0
@@ -152,6 +154,7 @@ def do_174(rom, R, I, bank, addr, en):
         mid = named.get(a) or ('S%04X' % a if ('S%04X' % a) in EXTRA_EN else heur.get(a))
         msgs.append((a, b, mid))
     en.update(EXTRA_EN)
+    en.update({k: v for k, v in R.V2.items() if k in EXTRA_EN})      # v2.0 text for the shop's own lines
     for a, b, mid in msgs: assert mid in en, (hex(a), mid)
     extra = [q + 2*k for q, n in SUB for k in range(n)]
     probe, _ = I.build_text_block(bytes(o), '17#4', msgs, en, 0, base=BASE, table=TBL, n_ents=N, region=REG, extra_ptrs=extra)
@@ -352,7 +355,7 @@ def do_embedded(rom):
                 bytes.fromhex('a9208d3607a9%02x8d3507a9%02x8d3407' % (a >> 8, a & 0xFF)))
     n, slot = recompress_into(rom, key, o); out.append('13#9 equip prompt %d/%d' % (n, slot))
     # 17#3 monster card title
-    sa = put(small_enc('MON CARD') + b'\x00')       # 12 cells to the DEF column: MONSTER CARD runs into it
+    sa = put(small_enc('MONST CARD') + b'\x00')     # MONSTER CARD runs into the DEF column
     ta = put(sa.to_bytes(2, 'little'))
     key = (0x17, 3); o, _ = decompress(bytes(rom), STREAMS[key][2]); o = bytearray(o)
     _patch_code(o, bytes.fromhex('a92f8d3307a9468d3207a97e8d3607'),
@@ -376,6 +379,58 @@ def do_embedded(rom):
     n, slot = recompress_into(rom, key, o); out.append('17#0 contest names %d/%d' % (n, slot))
     return 'embedded text: ' + ', '.join(out) + ' (bank $20 %04X-%04X)' % (EMB_BASE, addr)
 
+# ------------------------------------------------------------------ v2.0: full item names from a ROM table in bank $2F
+ITEMS_LONG = {0: 'SHORT SWORD', 1: 'LONG SWORD', 2: 'FALCHION', 3: 'FLAME SWORD', 4: 'LIGHTSABER',
+              5: 'LTHR ARMOR', 6: 'CHAIN MAIL', 7: 'PLATE MAIL', 8: 'MITH MAIL', 9: 'GOLD MAIL',
+              10: 'WOOD SHIELD', 11: 'SML SHIELD', 12: 'BIG SHIELD', 13: 'MITH SHIELD', 14: 'GOLD SHIELD',
+              16: 'FIRE LV1', 17: 'ICE LV1', 18: 'HOP LV1', 19: 'BOMB LV1',
+              21: 'RED ROBE', 22: 'BLUE ROBE', 23: 'YELLOW ROBE', 24: 'SILVER ROBE', 25: 'GOLD ROBE',
+              26: 'BRNZ MIRROR', 27: 'IRON MIRROR', 28: 'PLAT MIRROR', 29: 'MITH MIRROR', 30: 'GOLD MIRROR',
+              32: 'FIREBALL', 33: 'GAW CHAIN', 34: 'TAIL WHIP', 35: 'FIRE BREATH', 36: 'GAW BASH',
+              64: 'FIRE LV2', 65: 'FIRE LV3', 66: 'ICE LV2', 67: 'ICE LV3', 68: 'HOP LV2', 69: 'HOP LV3',
+              70: 'BOMB LV2', 71: 'BOMB LV3', 72: 'ORANGE', 73: 'CHERRY', 74: 'APPLE', 75: 'ELIXIR'}
+for _i in range(10): ITEMS_LONG[37 + _i] = ITEMS_LONG[5 + _i]
+ITEMS2F = 0x8000
+
+def do_items2f(rom):
+    """15#7 (decompressed to $7F:6000) has room only for 9-letter names.  The status screen (17#3) and the
+    shop (17#4) read the names through LDA $7F6000/$7F6001,X; point them at a copy with full names in
+    bank $2F instead (same layout: word table, then 00-terminated menu-font strings).  The shop's item
+    column and price column move one cell right to make room."""
+    import build as _B
+    o, _ = decompress(open(_B.SRC, 'rb').read(), STREAMS[(0x15, 7)][2]); o = bytes(o)
+    n = (o[0] | o[1] << 8) // 2
+    ptrs = [o[2*i] | o[2*i+1] << 8 for i in range(n)]
+    out = bytearray(2 * n); placed = {}; datas = {}
+    for i, p in enumerate(ptrs):
+        if i in ITEMS_LONG: datas[i] = small_enc(ITEMS_LONG[i]) + b'\x00'
+        else:
+            e = o.index(0, p) if p < len(o) else p
+            datas[i] = o[p:e+1]
+    for i in sorted(datas, key=lambda i: (-len(datas[i]), i)):
+        data = datas[i]
+        if data not in placed:
+            host = next((d for d in placed if len(d) > len(data) and d.endswith(data)), None)
+            if host is not None: placed[data] = placed[host] + len(host) - len(data)
+            else: placed[data] = len(out); out += data
+        out[2*i:2*i+2] = placed[data].to_bytes(2, 'little')
+    dst = lorom(0x2F, ITEMS2F); assert not any(rom[dst:dst + len(out)])
+    rom[dst:dst + len(out)] = out
+    res = []
+    for key, extra in (((0x17, 3), []), ((0x17, 4), [('a9128d5207', 'a9138d5207'), ('a90a38e55f', 'a90b38e55f')])):
+        s_, _ = decompress(bytes(rom), STREAMS[key][2]); s_ = bytearray(s_)
+        k = 0
+        for lo in (b'\x01', b'\x00'):
+            pat = b'\xbf' + lo + b'\x60\x7f'; new = b'\xbf' + lo + bytes([ITEMS2F >> 8, 0x2F])
+            while True:
+                j = s_.find(pat)
+                if j < 0: break
+                s_[j:j+4] = new; k += 1
+        for a, b in extra: _patch_code(s_, bytes.fromhex(a), bytes.fromhex(b))
+        m, slot = recompress_into(rom, key, s_)
+        res.append('%02X#%d %d reads %d/%d' % (key[0], key[1], k, m, slot))
+    return 'item names -> $2F:%04X (%d bytes); %s' % (ITEMS2F, len(out), ', '.join(res))
+
 # ------------------------------------------------------------------ in-game save list area names (17#3)
 def do_savelist(rom):
     """17#3 draws each save slot's area with the text engine from a pointer table at $7E:26BA
@@ -393,6 +448,16 @@ def do_savelist(rom):
     old = [o17[tab + 2*i] | o17[tab + 2*i + 1] << 8 for i in range(8)]
     assert old[0] == 0x2680 and old[7] == 0x26CA, [hex(x) for x in old]
     for i, q in enumerate(ptrs): o17[tab + 2*i:tab + 2*i + 2] = q.to_bytes(2, 'little')
+    # v2.0: empty slot '???????' -> dashes (entry 6)
+    q = 0xB000 + len(o13); o13 += enc('-------') + b'\x20\xff'
+    o17[tab + 12:tab + 14] = q.to_bytes(2, 'little')
+    # v2.0: 'Load this file?' prompt (status screen -> SELECT -> load): two lines through a 2-word table in
+    # 17#3 (JP 'N番をロードして / よろしいですか？'); the slot number is the original 20 19 01 74 09 print
+    pt = o17.find(bytes.fromhex('3f284e28')); assert pt > 0 and o17[0x83F:0x844] == bytes.fromhex('2019017409')
+    l1 = 0xB000 + len(o13); o13 += enc('Loading File ') + bytes.fromhex('2019017409') + enc('.') + b'\x20\xff'
+    l2 = 0xB000 + len(o13); o13 += enc('Is that okay?') + b'\x20\xff'
+    o17[pt:pt + 4] = l1.to_bytes(2, 'little') + l2.to_bytes(2, 'little')
+    assert 0xB000 + len(o13) <= 0xC000
     # 13#9 no longer fits in bank $13: move it to bank $28 and repoint its only loader ($00:C212:
     # A9 13 85 02 A9 7E 85 05 C2 20 AF 12 80 13 = LDA #$13 / ... / LDA $138012)
     ld = 0x4212
@@ -526,5 +591,10 @@ def do_keys(rom):
             o[a] = t & 0xFF; o[a + 1] = hi | (t >> 8)
     put(3, 'CONFIRM....')                          # ....B stays in place
     put(17, 'CANCEL.....')                         # .....Y stays in place
+    # the original English label DEFENCE -> DEFENSE
+    word = lambda ch: ord(ch) - 0x20
+    tiles = [o[i] for i in range(0, len(o), 2)]
+    i = bytes(tiles).find(bytes(word(c) for c in 'DEFENCE')); assert i >= 0
+    o[2 * (i + 5)] = word('S')
     n, slot = recompress_into(rom, key, bytes(o))
-    return 'keys screen: CONFIRM / CANCEL (0C#9 %d/%d)' % (n, slot)
+    return 'keys screen: CONFIRM / CANCEL, DEFENSE (0C#9 %d/%d)' % (n, slot)

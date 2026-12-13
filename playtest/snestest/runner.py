@@ -30,7 +30,7 @@ def _call(args):
 def run_matrix(modname, fn, jobs, workers=2, init_args=(), progress=None, path=None, init_fn='init_worker'):
     path = path or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = []
-    ctx = mp.get_context('fork')
+    ctx = mp.get_context('fork' if 'fork' in mp.get_all_start_methods() else 'spawn')   # Windows has no fork
     with ctx.Pool(workers, initializer=_init, initargs=(modname, init_args, path, init_fn)) as pool:
         for k, r in enumerate(pool.imap_unordered(_call, [(fn, j) for j in jobs], chunksize=1)):
             out.append(r)

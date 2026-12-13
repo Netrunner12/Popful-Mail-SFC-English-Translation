@@ -64,7 +64,7 @@ def main(path):
                 a += 2 + ARGS.get(c, 0); continue
             if b == 0x21:
                 jp += 1; problems[mid].append('JP kanji at %06X' % a); chars += 2; a += 2; continue
-            if b >= 0x85: jp += 1; problems[mid].append('JP byte %02X at %06X' % (b, a))
+            if b >= 0x87: jp += 1; problems[mid].append('JP byte %02X at %06X' % (b, a))   # 80-86 are English glyphs (85/86 = joined dash)
             chars += 1; a += 1
         else:
             problems[mid].append('no end found')

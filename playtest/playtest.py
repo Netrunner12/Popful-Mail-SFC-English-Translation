@@ -43,7 +43,7 @@ def main():
             res = runner.run_matrix('profiles.popful_mail', 'job_message', jobs, a.workers, init[:3] + (out,), progress=200, path=HERE)
         elif cmd == 'explore':
             areas = [tuple(map(int, x.split('/'))) for x in a.areas.split(',')] if a.areas else \
-                    [(ar, s) for ar in range(6) for s in range(0, 14)]
+                    [(ar, s) for ar in range(6) for s in range((2, 4, 8, 8, 7, 8)[ar])]   # each area's real locations (more only load stray scenes)
             jobs = [(ar, s, c, pol, a.frames, rk) for ar, s in areas for c in chars for pol in ('walk', 'talk')
                     for rk in ('en', 'jp')]
             print('explore: %d jobs' % len(jobs))

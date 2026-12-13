@@ -129,3 +129,16 @@ def logo_cells():
                                     for dy in (-1,0,1) for dx in (-1,0,1)):
                 c[y][x] = 1
     return [row[:8] for row in c], [row[8:] for row in c]
+
+# A joined double-length dash for "--" (v2.0): '◖' = left half, '◗' = right half, drawn across two 8-px cells
+# as one unbroken bar on the same row as '-' / '―': x=1..13 of the 16-px pair (3 px gap each side).
+# dash_cells(15) gives the right half with x up to 14, used before narrow letters (see insert.DASH_NARROW).
+def dash_cells(end=14):
+    W = 16; c = [[0]*W for _ in range(16)]
+    for x in range(1, end): c[5][x] = 2
+    for y in range(16):
+        for x in range(W):
+            if c[y][x] == 0 and any(0 <= y+dy < 16 and 0 <= x+dx < W and c[y+dy][x+dx] == 2
+                                    for dy in (-1,0,1) for dx in (-1,0,1)):
+                c[y][x] = 1
+    return [row[:8] for row in c], [row[8:] for row in c]

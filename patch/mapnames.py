@@ -4,12 +4,13 @@ of 8x8 sprite tiles stored column by column (row 0 is always empty, rows 1-2 are
 bottom halves of the lettering).  The English names are drawn with an original proportional
 pixel font into the tiles those frames used, and the frames are pointed at the new tiles."""
 
-NAMES = ['Port Miine', 'Jungle', 'Ancient Caves', 'Gades Ruins', 'Hagel Island', 'Castle Alcazar']
+NAMES = ['Port Meene', 'Elven Jungle', 'Ancient Caves', 'Gades Ruins', 'Hagel Island', 'Castle Alcazar']
 FRAMES = [14, 15, 16, 17, 18, 19]          # frame index in 16#4 for each name above
 
 # glyph rows: 10 rows; row 0 = cap top, row 7 = baseline, rows 8-9 = descender
 F = {
 'A': ['..##..', '.#..#.', '#....#', '#....#', '######', '#....#', '#....#', '#....#'],
+'E': ['######', '#.....', '#.....', '#####.', '#.....', '#.....', '#.....', '######'],
 'C': ['.####.', '#....#', '#.....', '#.....', '#.....', '#.....', '#....#', '.####.'],
 'G': ['.####.', '#....#', '#.....', '#.....', '#..###', '#....#', '#....#', '.####.'],
 'H': ['#....#', '#....#', '#....#', '######', '#....#', '#....#', '#....#', '#....#'],

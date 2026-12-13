@@ -2,18 +2,22 @@
 
 An English fan translation of **Popful Mail** for the Super Famicom (Falcom, Japanese release), distributed as a patch for the original ROM. 
 
-Made with Claude and meticulously play tested and curated by Netrunner.
+Translation revised by JosepMC. Made with Claude, and meticulously play tested and curated by Netrunner.
 
 <p>
 <img src="docs/images/title.png" width="384" alt="Title screen">
 <img src="docs/images/intro.png" width="384" alt="Opening dialogue in English">
 </p>
 
-**v1.2.1 — complete.** Every message, menu, status screen, map label, shop, the story scroll and the staff credits are in English, set in an original font. The game has been played through to "THE END" on the patched ROM. An identical version with an English "Popful Mail" title plate has been created as well.
+**v2.0 — complete, with a revised script.** Every message, menu, status screen, map label, shop, the story scroll and the staff credits are in English, set in an original font. JosepMC has played v2.0 through to "THE END", and Netrunner has tested it and checked in-game screenshots of its text. An identical version with an English "Popful Mail" title plate has been created as well.
+
+Version 2.0 is a translation revision by JosepMC, who went through the existing script against the Japanese original, fixing and punching up most of it for accuracy and to give each character a voice of their own. Lines and terms that already worked, like "beastie" and "Blacky-Brand Bombs", were kept. Some names changed along the way: Port Miine is now Port Meene, the Jungle is the Elven Jungle, Geistreis is Geistwraith, Ryuke is Ryuk, and the Dwarf Medicine Man is the Dwarf Peddler. The [v2.0 release notes](docs/release_notes/README_v2.0.txt) list everything that is new.
 
 This is a new translation of the Super Famicom version. It does not use the script from the English Sega CD release. 
 
-Instructions to Claude were to read over every piece of Japanese text first to gain a deeper understanding of the game's dialog so that each piece of dialog would make sense in the broader context of the entire game, instead of doing a line-by-line translation. I did not ask Claude to modernize or americanize the text, so much of what's in the patch resembles the original Japanese dialog in terms of its expression and how the text flows in line.
+### How the first version was made (v0.x to v1.2.1)
+
+Instructions to Claude were to read over every piece of Japanese text first to gain a deeper understanding of the game's dialog so that each piece of dialog would make sense in the broader context of the entire game, instead of doing a line-by-line translation. I did not ask Claude to modernize or americanize the text, so much of what was in the v1 patch resembled the original Japanese dialog in terms of its expression and how the text flows in line.
 
 Claude spent roughly 4 hours translating and reinserting the text. At this point, v0.06, the game was fully playable. 9 hours were spent over the course of a week playing through the game on a snes9x emulator, the same emulator Claude has in its toolkit. 
 
@@ -29,13 +33,13 @@ Get the patches from the [Releases](../../releases) page. There are two editions
 
 | Edition | Title screen | Patch |
 |---|---|---|
-| Standard | original Japanese logo | `popful_mail_en_v1.2.1.bps` / `.ips` |
-| English logo | English "POPFUL MAIL" logo | `popful_mail_en_v1.2.1_englishlogo.bps` / `.ips` |
+| Standard | original Japanese logo | `popful_mail_en_v2.0.bps` / `.ips` |
+| English logo | English "POPFUL MAIL" logo | `popful_mail_en_v2.0_englishlogo.bps` / `.ips` |
 
 Everything apart from the title logo is identical. Apply **one** of them to the original ROM:
 
 - **ROM:** `Popful Mail (Japan).sfc`, 1 MB, no copier header, CRC32 `88E5BCDF`
-- **Result:** 2 MB LoROM. CRC32 `1870CA23` (standard) or `7C21198B` (English logo)
+- **Result:** 2 MB LoROM. CRC32 `6699A6FA` (standard) or `FCA1733A` (English logo)
 - The `.bps` file checks the source ROM before patching and is the one to use. Any BPS patcher works, such as [Floating IPS](https://github.com/Alcaro/Flips) or [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
 
 ROMs are not provided here.
@@ -45,22 +49,22 @@ ROMs are not provided here.
 ## Screenshots
 
 <p>
-<img src="docs/images/town001.png" width="256" alt="Port Miine: a girl comments on Mail">
+<img src="docs/images/town001.png" width="256" alt="Port Meene: a girl comments on Mail">
 <img src="docs/images/town002.png" width="256" alt="A locked door">
-<img src="docs/images/town003.png" width="256" alt="Port Miine: Nuts Cracker's wanted poster">
+<img src="docs/images/town003.png" width="256" alt="Port Meene: Nuts Cracker's wanted poster">
 </p>
 <p>
-<img src="docs/images/town004.png" width="256" alt="Port Miine: a boy points toward the Jungle">
-<img src="docs/images/jungle001.png" width="256" alt="The Jungle">
+<img src="docs/images/town004.png" width="256" alt="Port Meene: the Warrior Woman">
+<img src="docs/images/jungle001.png" width="256" alt="The Elven Jungle">
 <img src="docs/images/caves002.png" width="256" alt="Ancient Caves: the Waterway Man">
 </p>
 <p>
-<img src="docs/images/caves003.png" width="256" alt="Ancient Caves: Blacky">
+<img src="docs/images/caves003.png" width="256" alt="Ancient Caves: Gaw and the beasties">
 <img src="docs/images/caves006.png" width="256" alt="Ancient Caves: a mysterious voice">
 <img src="docs/images/map001.png" width="256" alt="World map: Gades Ruins">
 </p>
 <p>
-<img src="docs/images/map002.png" width="256" alt="World map: Port Miine">
+<img src="docs/images/map002.png" width="256" alt="World map: Port Meene">
 <img src="docs/images/menu001.png" width="256" alt="Status screen: Mail">
 <img src="docs/images/menu002.png" width="256" alt="Status screen: Tatto">
 </p>
@@ -87,7 +91,7 @@ python3 patch/make.py build/popful_mail_en.sfc                    # standard edi
 PM_LOGO=en python3 patch/make.py build/popful_mail_en_logo.sfc    # English-logo edition
 
 # patches (.bps and .ips) from original -> built ROM
-python3 patch/mkpatch.py "rom/Popful Mail (Japan).sfc" build/popful_mail_en.sfc build/popful_mail_en_v1.2.1
+python3 patch/mkpatch.py "rom/Popful Mail (Japan).sfc" build/popful_mail_en.sfc build/popful_mail_en_v2.0
 ```
 
 The first build also decodes a message index from your ROM into `out/`. The standard build takes about 2 minutes; the English-logo build about 15, because the logo data only fits with the slowest compression setting. Both reproduce the released ROMs byte for byte.
@@ -96,12 +100,13 @@ The first build also decodes a message index from your ROM into `out/`. The stan
 
 | Path | Contents |
 |---|---|
-| `script/popful_mail_translation.tsv` | the English script, one row per message (2,425); `script/NOTATION.txt` explains the control codes |
+| `patch/v2_text.tsv` | the v2.0 script: the final text of every message v2.0 changed (2,142). It takes priority over all the files below; edit text here. `script/NOTATION.txt` explains the control codes |
+| `script/popful_mail_translation.tsv` | the original v1 script, one row per message (2,425); still used for the messages v2.0 left alone |
 | `patch/overrides.tsv`, `condensed.tsv`, `extra_msgs.tsv` | later corrections and re-fits; these take priority over the script |
 | `patch/names.tsv`, `substrings.tsv` | speaker labels and text inside shared substrings |
 | `patch/engine.asm` | 65816 code: English text engine, centring, the story scroll and other display fixes |
 | `patch/*.py` | the build: font, text insertion and pointer rewriting, menus, map labels, credits, title logo |
-| `patch/logo_en.npy`, `logo/` | English title logo and the script that converts it into the title screen's palette |
+| `patch/logo_en.npy`, `logo/` | English title logo and the scripts that convert it into the title screen's palette |
 | `data/streams.json` | locations of the game's compressed data streams |
 | `tools/` | LZ compressor/decompressor, table, disassembler, script and pointer checks |
 | `playtest/` | automated play-testing toolkit built for this project (see `playtest/README.md`) |
@@ -146,6 +151,7 @@ Columns: ID, Japanese, English, Context (where the text appears), Changes (wordi
 
 ## Credits
 
+- Translation revision (v2.0): JosepMC
 - Translation patch: Netrunner Creative
 - English title logo: created with ChatGPT
 

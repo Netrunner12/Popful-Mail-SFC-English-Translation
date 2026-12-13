@@ -46,6 +46,13 @@ for line in open(os.path.join(HERE, 'extra_msgs.tsv'), encoding='utf-8'):
     if line.strip() and not line.startswith('#'):
         k, a, b, mid, en = line.rstrip('\n').split('\t')
         EXTRA.setdefault(k, []).append((int(a, 16), int(b, 16), mid)); wrapped[mid] = en
+# v2.0 text (recovered from the v2.0-test2 build): final strings, override everything above
+V2 = {}
+if os.path.exists(os.path.join(HERE, 'v2_text.tsv')):
+    for line in open(os.path.join(HERE, 'v2_text.tsv'), encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            k, v = line.rstrip('\n').split('\t', 1); V2[k] = v
+wrapped.update(V2)
 # the "more" arrow sits in the last cell of the last text row of a box that ends in a wait (▼):
 # keep that row to 28 letters when the box can be re-flowed without adding a line
 def _arrow(t):

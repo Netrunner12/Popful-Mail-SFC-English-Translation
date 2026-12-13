@@ -439,9 +439,9 @@ def static_checks(rom_path):
     issues += direct_text_reads()
     issues += text_not_in_script()
     out = []
-    for cmd in (['python3', SP + '/tools/verify.py', rom_path],
-                ['python3', SP + '/tools/selcheck.py', JP_ROM, rom_path],
-                ['python3', SP + '/tools/ptrcheck.py', JP_ROM, rom_path, 'flow']):
+    for cmd in ([sys.executable, SP + '/tools/verify.py', rom_path],
+                [sys.executable, SP + '/tools/selcheck.py', JP_ROM, rom_path],
+                [sys.executable, SP + '/tools/ptrcheck.py', JP_ROM, rom_path, 'flow']):
         r = subprocess.run(cmd, capture_output=True, text=True); out.append(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-200:])
         if 'verify' in cmd[1]:
             for line in r.stdout.splitlines()[:-1]:
