@@ -151,8 +151,12 @@ Columns: ID, Japanese, English, Context (where the text appears), Changes (wordi
 
 ## Credits
 
+Popful Mail Translation Project by Netrunner Creative
+
+- Project direction: Netrunner
 - Translation revision (v2.0): JosepMC
-- Translation patch: Netrunner Creative
-- English title logo: created with ChatGPT
+- Translation editor (v1): Netrunner
+- ROM reverse engineering, original full translation (v1), text insertion, tools and patch creation: Claude (Anthropic)
+- English title logo: ChatGPT (OpenAI)
 
 Popful Mail © Nihon Falcom. This is an unofficial fan project, not affiliated with or endorsed by Falcom or any other rights holder.
