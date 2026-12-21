@@ -66,6 +66,7 @@ def en_tokens(s):
             elif part == '«': out.append(('aligned', ('cmd', 0x01)))
             elif part == '»': out.append(('aligned', ('cmd', 0x00)))
             elif part == '‹': out.append(('aligned', ('cmd', 0x02)))
+            elif part == '【-】': out.append(('aligned', ('drop',)))   # Japanese speaker code left out in English (M1885 double tag)
             elif part.startswith('【+'): out.append(('free', PORTRAIT[part[2:-1]], b''))   # speaker name added in English only
             elif part.startswith('【'): out.append(('aligned', ('cmd', PORTRAIT[part[1:-1]])))
             elif part.startswith('{['): out.append(('aligned', ('call',), part[2:-2]))
@@ -406,6 +407,8 @@ def emit_message(B, o, a, b, e, mid, pre=None):
                 if sp: B.buf += space
         else:
             jtok = jp_al[ai]; ai += 1
+            if t[1] == ('drop',):
+                B.mark(jtok['pos']); B.mark(jtok['end']); continue
             if jtok['sub'][0] == 'label':
                 B.mark(jtok['pos']); new, miss = translate_label(jtok['raw'])
                 if len(t[1]) > 1 and t[1][1].startswith('='):     # 〔=Name〕: this message's own label (names.tsv is shared)

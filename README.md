@@ -9,9 +9,9 @@ Translation revised by JosepMC. Made with Claude, and meticulously play tested a
 <img src="docs/images/intro.png" width="384" alt="Opening dialogue in English">
 </p>
 
-**v2.0 — complete, with a revised script.** Every message, menu, status screen, map label, shop, the story scroll and the staff credits are in English, set in an original font. JosepMC has played v2.0 through to "THE END", and Netrunner has tested it and checked in-game screenshots of its text. An identical version with an English "Popful Mail" title plate has been created as well.
+**v2.0.1 — complete, with a revised script.** Every message, menu, status screen, map label, shop, the story scroll and the staff credits are in English, set in an original font. JosepMC has played v2.0 through to "THE END", and Netrunner has tested it and checked in-game screenshots of its text. An identical version with an English "Popful Mail" title plate has been created as well.
 
-Version 2.0 is a translation revision by JosepMC, who went through the existing script against the Japanese original, fixing and punching up most of it for accuracy and to give each character a voice of their own. Lines and terms that already worked, like "beastie" and "Blacky-Brand Bombs", were kept. Some names changed along the way: Port Miine is now Port Meene, the Jungle is the Elven Jungle, Geistreis is Geistwraith, Ryuke is Ryuk, and the Dwarf Medicine Man is the Dwarf Peddler. The [v2.0 release notes](docs/release_notes/README_v2.0.txt) list everything that is new.
+Version 2.0 is a translation revision by JosepMC, who went through the existing script against the Japanese original, fixing and punching up most of it for accuracy and to give each character a voice of their own. Lines and terms that already worked, like "beastie" and "Blacky-Brand Bombs", were kept. Some names changed along the way: Port Miine is now Port Meene, the Jungle is the Elven Jungle, Geistreis is Geistwraith, Ryuke is Ryuk, and the Dwarf Medicine Man is the Dwarf Peddler. The [v2.0.1 release notes](docs/release_notes/README_v2.0.1.txt) list everything that is new.
 
 This is a new translation of the Super Famicom version. It does not use the script from the English Sega CD release. 
 
@@ -33,13 +33,13 @@ Get the patches from the [Releases](../../releases) page. There are two editions
 
 | Edition | Title screen | Patch |
 |---|---|---|
-| Standard | original Japanese logo | `popful_mail_en_v2.0.bps` / `.ips` |
-| English logo | English "POPFUL MAIL" logo | `popful_mail_en_v2.0_englishlogo.bps` / `.ips` |
+| Standard | original Japanese logo | `popful_mail_en_v2.0.1.bps` / `.ips` |
+| English logo | English "POPFUL MAIL" logo | `popful_mail_en_v2.0.1_englishlogo.bps` / `.ips` |
 
 Everything apart from the title logo is identical. Apply **one** of them to the original ROM:
 
 - **ROM:** `Popful Mail (Japan).sfc`, 1 MB, no copier header, CRC32 `88E5BCDF`
-- **Result:** 2 MB LoROM. CRC32 `6699A6FA` (standard) or `FCA1733A` (English logo)
+- **Result:** 2 MB LoROM. CRC32 `CF6EC933` (standard) or `7457C8BC` (English logo)
 - The `.bps` file checks the source ROM before patching and is the one to use. Any BPS patcher works, such as [Floating IPS](https://github.com/Alcaro/Flips) or [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
 
 ROMs are not provided here.
@@ -91,7 +91,7 @@ python3 patch/make.py build/popful_mail_en.sfc                    # standard edi
 PM_LOGO=en python3 patch/make.py build/popful_mail_en_logo.sfc    # English-logo edition
 
 # patches (.bps and .ips) from original -> built ROM
-python3 patch/mkpatch.py "rom/Popful Mail (Japan).sfc" build/popful_mail_en.sfc build/popful_mail_en_v2.0
+python3 patch/mkpatch.py "rom/Popful Mail (Japan).sfc" build/popful_mail_en.sfc build/popful_mail_en_v2.0.1
 ```
 
 The first build also decodes a message index from your ROM into `out/`. The standard build takes about 2 minutes; the English-logo build about 15, because the logo data only fits with the slowest compression setting. Both reproduce the released ROMs byte for byte.

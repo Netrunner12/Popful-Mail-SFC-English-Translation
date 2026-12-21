@@ -428,7 +428,7 @@ ROM byte for byte (not released).
   a normal playthrough can reach him from the left first.
 - Red text checked there against the original: same colour, (224,0,0), in both. Thin English letters only look dimmer when shrunk.
 
-# v2.0 release prepared (2026-12-12), NOT released: waiting for the user's test and go-ahead
+# v2.0 released 2026-12-12 (tag v2.0 = 8d6303a on main; the README credits change came right after it)
 - Standard 6699A6FA (same ROM as wip-2026-12-12), English logo FCA1733A (differs only in the title logo data and checksum).
   Files in build/release-v2.0; finish.py STD LOGO remakes the patches and updates the CRCs in README and notes if a ROM changes.
 - README, release notes and README pictures updated for v2.0 (pictures from this build). v1.x battery saves load in v2.0.
@@ -439,3 +439,14 @@ ROM byte for byte (not released).
 - Reading a pasted screenshot back to pixels: check for a border first. A 2-px white edge made every column read one off.
 - Gades with the story flags all zero (test save): dwarf in the gem's place and the guard's "strict orders" line (M0932) are the same in JP.
   The green knights' hands are background art and never move; the flying green enemies there need later story flags.
+- M1885 (translator, 2026-12-21): the Japanese has a Gaw portrait code AND Rap's name call before a line break, so the box showed
+  "Gaw" and "Rap" tags, an empty row and the line on row 4 (the original bytes do the same). New notation 【-】 takes the place of a
+  Japanese aligned code and writes nothing (insert.en_tokens / emit_message); used once, for M1885's 20 0A. The ⏎ is free and was just dropped.
+- M0934/M0935 (user, 2026-12-21): M0934 is also shown on its own (guard never turned you away), so its leading space showed.
+  Space removed; M0935 now ends "away earlier." (13 letters, odd), and the jump into M0934 starts a new tile, so the empty
+  half-tile is the space between "earlier." and "Watch".
+- Logo touch-ups for v2.0.1 (user, 2026-12-21): close_o.py POLISH table. The O's top right ran straight down at column 65 for
+  rows 27-30 before stepping out to 67: that straight run read as a dent; now 65, 65, 66, 66, 67. The lower left (rows 37-48,
+  old U) had a 2-4 px dark band and stray orange/gold/rim pixels: now one EDGE pixel like the upper left. The hole's left side
+  had two lines (EDGE outside RIM): now one EDGE line. The P-F gold point is one shade lighter, all tan. convert.py needs scipy
+  (not installed here), so the table was checked against the saved logo_en.npy instead of a run from the source picture.

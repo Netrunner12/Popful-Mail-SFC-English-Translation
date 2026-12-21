@@ -55,4 +55,37 @@ for y, (p, q) in GOLDEN.items(): b[y, p:q + 1] = GOLD
 for y, x in ((34, 53), (38, 56)): b[y, x] = GOLD2
 for y, x, v in SPUR: b[y, x] = v
 for y, (x, v) in RIGHT.items(): b[y, x:x + len(v)] = v
+# v2.0.1 touch-ups (user, 2026-12-21), row: [(column, colour), ...]: the top right of the O curves out to full width instead of
+# running straight down first (rows 29-31, with the second P's edge one over in row 29); the lower left side and the hole's left
+# side get one thin, light edge line like the rest of the letter; the gold point between P and F is lightened to one even tan.
+POLISH = {
+          23: [(86, 102)],
+          24: [(87, 107), (89, 102)],
+          25: [(89, 102)],
+          26: [(88, 102), (89, 102)],
+          27: [(89, 102)],
+          28: [(89, 102)],
+          29: [(63, 98), (64, 99), (65, 100), (66, 101), (68, 97), (69, 101), (70, 99)],
+          30: [(51, 98), (52, 100), (63, 98), (64, 99), (65, 100), (66, 101)],
+          31: [(50, 98), (51, 100), (64, 98), (65, 99), (66, 100), (67, 101)],
+          32: [(49, 98), (50, 100)],
+          33: [(48, 98), (49, 100)],
+          34: [(48, 98), (49, 100)],
+          35: [(48, 98), (49, 100)],
+          36: [(48, 98), (49, 100)],
+          37: [(44, 100), (45, 98), (46, 98), (49, 100)],
+          38: [(44, 100), (45, 98), (46, 98), (49, 100)],
+          39: [(45, 98), (46, 98), (49, 100)],
+          40: [(43, 100), (44, 98), (45, 98), (46, 98), (50, 100)],
+          41: [(42, 100), (43, 98), (44, 98), (45, 98), (51, 100)],
+          42: [(42, 100), (43, 98), (44, 98), (45, 98), (52, 100)],
+          43: [(43, 98), (44, 98), (45, 98)],
+          44: [(42, 100), (43, 98), (44, 98), (45, 98)],
+          45: [(44, 98)],
+          46: [(44, 98)],
+          47: [(44, 100), (45, 98)],
+          48: [(44, 100), (45, 98)],
+}
+for y, cells in POLISH.items():
+    for x, v in cells: b[y, x] = v
 if (a[23:36, 44:62] == 103).any(): np.save(sys.argv[1] if len(sys.argv) > 1 else 'patch/logo_en.npy', b)      # 103 = the white of the ring

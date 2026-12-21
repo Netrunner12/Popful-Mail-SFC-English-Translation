@@ -813,7 +813,7 @@ M0905	【Gaw】No luck, gaw?▼
 M0906	{[Blacky]}Heh heh heh heh heh...▼
 M0907	【Gaw】Wh-What's with you, gaw?!■
 M0908	<10:f8d270d3>【Mail】Wh-What the heck is THAT?!▼
-M0909	Blacky-Brand Bomb Mk. II"!!▼
+M0909	It's the "Blacky-Brand Bomb⏎Mk. II"!!▼
 M0911	{[Blacky]}Right now, this baby is the⏎only way to blast all these⏎rocks away at once!!!■
 M0913	It's way more compact, yet⏎its explosive power is⏎through the roof!■
 M0915	{[Blacky]}See? Cleared the path right⏎up, nice and clean!▼
@@ -834,8 +834,8 @@ M0930	{[Dwarf Guard]}So you're the adventurer⏎Captain Udo told us about.▼
 M0931	<10:00d615d62ad6>【Mail】So this is the dwarves'⏎village?<0D:36d6>【Tatto】So this is the dwarves'⏎village.<0D:36d6>【Gaw】Is this the dwarf village,⏎gaw?▼
 M0932	{[Dwarf Guard]}<14:0801>I have strict orders not to⏎let anyone through without⏎the Elder's permission.▼
 M0933	You're not barging past me⏎like that last guy just did!<15:0708>■
-M0934	<14:0708> Watch yourself in⏎there.■
-M0935	Sorry for turning you away⏎earlier.<0D:9ed6>{[Namo]}Out of my way!▼
+M0934	<14:0708>Watch yourself⏎in there.■
+M0935	Sorry for turning you⏎away earlier.<0D:9ed6>{[Namo]}Out of my way!▼
 M0936	{[Dwarf Guard]}Halt!! I don't care who you⏎are◖◗nobody goes inside⏎without the Elder's say-so!▼
 M0937	{[Namo]}I don't have time to stand⏎around waiting!▼
 M0938	{[Dwarf Guard]}Captain Udo oughta be back⏎any minute now. Just sit⏎tight until then!■
@@ -1381,14 +1381,14 @@ M1542	‹Even now, our brethren are⏎awakening one after⏎another.▼
 M1543	‹This world shall return to⏎my Lord's grasp once more!▼
 M1544	‹He shall rule over the fates⏎of foolish mortals, and⏎restore the divine order of⏎the gods to this world!▼
 M1545	‹But first, I'll teach you⏎just how useless your⏎pathetic power truly is!■
-M1546	He has no right to dictate⏎the fates of mortals.▼
+M1546	〔+Soldios〕He has no right to dictate⏎the fates of mortals.▼
 M1547	The people of this world no⏎longer need the guidance of⏎the old gods.▼
 M1548	Have we gods not faded into⏎legend?! Must you repeat the⏎same tragic mistake all over⏎again?!■
 M1549	{[Dokken]}‹Keh heh heh... Prattle on⏎all you like.▼
 M1550	‹My Lord shall be revived any⏎moment now! And no one can⏎stop it!■
-M1551	Then I shall stop you here!!■
+M1551	〔+Soldios〕Then I shall stop you here!!■
 M1552	{[Dokken]}‹Keh heh heh heh...■
-M1553	Ngh...!! I-Impossible!!⏎What overwhelming dark⏎power...!!■
+M1553	〔+Soldios〕Ngh...!! I-Impossible!!⏎What overwhelming dark⏎power...!!■
 M1554	{[Dokken]}‹I read you like a book...▼
 M1555	‹...I knew you'd try to⏎possess my body and destroy⏎me from within!!▼
 M1556	‹Without a body of your own,⏎that was the only way you⏎could hope to beat me.▼
@@ -1689,7 +1689,7 @@ M1880	<10:a2d4b1d4c5d4>【Mail】Now, Rap!!<0D:cfd4>【Tatto】Now, Miss Rap!!<0
 M1882	<10:edd40dd51ed5>{[Rap]}Miss Mail, how is Rip?▼
 M1883	【Mail】Hold on a sec, let me check.■
 M1884	{[Rap]}Mr. Tatto, how is Rip?■
-M1885	【Gaw】{[Rap]}⏎Mr. Gaw, how is Rip?■
+M1885	【-】{[Rap]}Mr. Gaw, how is Rip?■
 M1886	{[Rip]}B-Big... Sis...■
 M1888	Rip is back to her old⏎self!■
 M1889	【Tatto】Miss Rip has come back to⏎her senses!■
